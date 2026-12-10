@@ -47,3 +47,8 @@ git submodule add ...
 \include "early-project/module.ily"
 % ... <-- other \include files go after.
 ```
+### 6) Run your entry file normally.
+```bash
+lilypond my-entry-file.ly
+```
+This will initiate the setup of your early project.

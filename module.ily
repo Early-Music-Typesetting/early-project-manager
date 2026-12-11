@@ -38,9 +38,6 @@
   (display (string-append "\n🌱 " str)))
 
 
-#(project:msg "Creating early module project...")
-
-
 #(define (project:rmfile path)
   (when (file-exists? path)
    (delete-file path)))
@@ -70,15 +67,18 @@
 
 #(define (project:init)
   ;; Clean up (TO BE REMOVED)
-  (project:rmfile "config.epm.ily")
+  (project:rmfile "package.epm.ily")
   (project:rmfile ".early/index.ily")
+  (project:rmfile ".early/MODULE.ily")
   (project:rmdir ".early")
   ;; Initialize module project.
+  (project:msg "Creating early module project...")
+  (project:makefile "module-package" "package.epm.ily") ;; Editable by user.
   (mkdir ".early")
   (project:makefile "module" ".early/index.ily") ;; handling module-related process (e.g. publishing)
-  (project:makefile "module-config" "config.epm.ily") ;; Editable by user.
+  (project:makefile "module-package" ".early/MODULE.ily") ;; used later for publishing (e.g. checking the correct version).
 )
 
 #(project:init)
 
-% \include "../.early/index.ily"
+\include ".early/index.ily"

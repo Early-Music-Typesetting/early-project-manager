@@ -1,11 +1,15 @@
 \version "{{(lilypond-version)}}"
-\include "./../config.epm.ily"
 
 #(define-public early:modules
-  (let ((module '((version . "0.0.0")) ))
-   (if (defined? 'early:modules)
-    (if (assoc-ref early:modules '{{(basename (getcwd))}})
-     (ly:error "🥀 Module named \"{{(basename (getcwd))}}\" is already defined.")
-     (assq-set! early:modules '{{(basename (getcwd))}} module))
-    `(({{(basename (getcwd))}} . ,module))
-)))
+  (if (defined? 'early:modules)
+   early:modules '()))
+
+#(define (early-modules:register name package)
+  (when (assoc-ref early:modules name)
+   (ly:error (string-append "🥀 Module named \"" name "\" is already registered.")))
+  (set! early:modules
+   (assq-set! early:modules name package)))
+
+\include "package.epm.ily"
+
+#(early-modules:register (assq-ref early:MODULE 'name) early:MODULE)

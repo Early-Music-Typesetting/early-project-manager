@@ -1,5 +1,17 @@
 \version "2.24.4"
 
+%{
+
+    Add this line to your file entry
+
+    This script:
+    – creates `package.epm.ily` for user-tweakable metadata changes
+    – creates `.early` directory for keeping the epm-related routines.
+
+    After initialization, this script refers to the .early routines.
+
+%}
+
 #(use-modules (ice-9 popen)
               (ice-9 textual-ports)
               (ice-9 regex))
@@ -56,13 +68,13 @@
    (close module-port)))
 
 
-#(define (project:uuid)
-  "Generate a unique ID string for the project."
-  (let ((time (gettimeofday)))
-   (string-append
-    (number->string (car time)) "-"
-    (number->string (cdr time)) "-"
-    (number->string (random 1000000000)))))
+% #(define (project:uuid)
+%   "Generate a unique ID string for the project."
+%   (let ((time (gettimeofday)))
+%    (string-append
+%     (number->string (car time)) "-"
+%     (number->string (cdr time)) "-"
+%     (number->string (random 1000000000)))))
 
 
 #(define (project:init)
